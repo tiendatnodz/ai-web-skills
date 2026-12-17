@@ -3,5 +3,11 @@
     "api/verify.js": {
       "maxDuration": 10
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/examples/report-verifier.html"
+    }
+  ]
 }
