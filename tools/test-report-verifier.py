@@ -47,7 +47,7 @@ def report_for(page_text):
 - Chưa kiểm tra trình duyệt trực quan trong smoke test.
 
 ## 7. Files & links
-- Trang fixture và báo cáo tạm.
+- [Trang fixture](https://example.test/fixture.html) và báo cáo tạm.
 
 ## 8. Cách tự kiểm chứng
 - Chạy `python3 tools/check.py fixture.html`.
@@ -86,6 +86,12 @@ def main():
         report_path.write_text(missing, encoding="utf-8")
         expect("missing required heading fails", module.verify(page, report_path)["verdict"] == "CHƯA ĐẠT")
 
+        with_placeholder = report.replace("- [Trang fixture](https://example.test/fixture.html) và báo cáo tạm.", "- [Trang fixture](https://example.test/fixture.html) [TODO: add screenshot]")
+        report_path.write_text(with_placeholder, encoding="utf-8")
+        placeholder_result = module.verify(page, report_path)
+        expect("Markdown links are allowed but explicit placeholders fail",
+               placeholder_result["verdict"] == "CHƯA ĐẠT" and any("placeholder" in reason.lower() for reason in placeholder_result["fail_reasons"]))
+
         scaffold = Path(td) / "generated.md"
         generated = subprocess.run(
             [sys.executable, str(HERE / "generate-report.py"), str(page), "--out", str(scaffold)],
@@ -96,7 +102,7 @@ def main():
                generated.returncode == 0 and f"{good['checker']['fail']} FAIL, {good['checker']['warn']} WARN, {good['checker']['pass']} PASS" in scaffold_text
                and hashlib.sha256(page.read_bytes()).hexdigest() in scaffold_text)
 
-    print("\n6/6 report verifier tests passed.")
+    print("\n7/7 report verifier tests passed.")
 
 
 if __name__ == "__main__":

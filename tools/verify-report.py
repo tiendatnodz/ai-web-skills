@@ -105,8 +105,9 @@ def verify(page: Path, report: Path):
             reasons_warn.append(f"Phát hiện câu chủ quan '{pat}' — thay bằng số đo/bằng chứng")
 
     # 5. Placeholders in report
-    placeholder_patterns = [r"\bPLACEHOLDER\b", r"lorem ipsum", r"\bTODO\s*:",
-                            r"<[^>\n]{2,80}>", r"\[[^]\n]{2,80}\]", r"…"]
+    placeholder_patterns = [r"\b(?:PLACEHOLDER|TBD|XXX)\b", r"\bTODO\s*:", r"lorem ipsum",
+                            r"<(?:your|insert|replace|placeholder|todo|tbd|fill|điền|chèn)[^>\n]{0,80}>",
+                            r"\[(?:your|insert|replace|placeholder|todo|tbd|fill|điền|chèn)[^]\n]{0,80}\]", r"…"]
     for pat in placeholder_patterns:
         if re.search(pat, md, flags=re.I if "lorem" in pat.lower() else 0):
             reasons_fail.append(f"Báo cáo chứa placeholder/chỗ trống: {pat}")

@@ -29,20 +29,26 @@ for every task.
    review product fit, distinctive direction, and the anti-default list.
 3. Map user questions, content, actions and states. Draft human copy;
    verify every claim and do not invent facts.
-4. Build in the detected stack; use design tokens, real product
-   patterns, accessible states, and mobile recomposition. Avoid
-   external requests unless the brief requires them.
-5. Run `python3 tools/check.py <page>` (strict) — 0 FAIL, 0 WARN.
-   Fix every warning/error immediately and re-run.
-6. Playwright at 1440×900 and 390×844, plus narrow/intermediate sizes
-   when relevant. **View** screenshots, test keyboard/flows, fix one
-   issue at a time and re-test.
-7. Scaffold the mandatory Markdown report (`skills/mandatory-report`):
-   `python3 tools/generate-report.py <page.html> --name <slug>`.
-   Fill all 8 sections with real output, author declaration, and hash.
-8. Verify with `tools/verify-report.py` or `examples/report-verifier.html`
-   (must be ĐẠT), then present the report file to the user. No report
-   = task not done. See `docs/REPORT-GUIDE.md`.
+4. Build in the detected stack (React/TypeScript/Tailwind/frameworks
+   stay in their native source project); use tokens, accessible states,
+   and mobile recomposition. Run the real production build and verify
+   its configured deploy output. Never substitute a static mockup for
+   an app build. See `docs/AI-WORKFLOW.md` Step 4.
+5. Run repository lint/typecheck/tests and `python3 tools/check.py`
+   against the actual built entry HTML where applicable — strict 0 FAIL,
+   0 WARN. Record limits for styles/runtime not visible to static scan.
+6. Playwright against the production build/preview at 1440×900 and
+   390×844, plus narrow/intermediate sizes when relevant. **View** the
+   screenshots; test keyboard/flows; fix and re-test.
+7. Scaffold the mandatory Markdown report from the actual deployable
+   entry file: `python3 tools/generate-report.py <built-entry.html>
+   --name <slug>`. Fill all 8 sections with real output, author
+   declaration, SHA-256, and screenshots.
+8. Verify locally with `tools/verify-report.py` (must be ĐẠT), run
+   `node tools/test-verifier-api.cjs`, and POST to the deployed verifier
+   `/api/verify` for the final server gate when available. If it is not
+   deployed/reachable, mark the gate blocked—not passed. Present the
+   Markdown report and exact build artifact path. See `docs/REPORT-GUIDE.md`.
 
 Full workflow: `docs/AI-WORKFLOW.md`. Playwright details:
 `docs/PLAYWRIGHT-GUIDE.md`. Checklist: `docs/CHECKLIST.md`.

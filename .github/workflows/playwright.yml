@@ -29,10 +29,11 @@ jobs:
           python3 tools/validate-skills.py
           python3 tools/test-report-verifier.py
           node tools/test-report-verifier-web.mjs
+          node tools/test-verifier-api.cjs
 
-      - name: Serve and screenshot
+      - name: Serve build samples and verifier API
         run: |
-          python3 -m http.server 8000 &
+          node tools/verifier-dev-server.cjs 8000 &
           sleep 2
           node examples/playwright-check.mjs http://localhost:8000/examples/trang-gioi-thieu.html
           node examples/report-verifier-check.mjs http://localhost:8000/examples/report-verifier.html

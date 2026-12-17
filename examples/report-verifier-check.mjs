@@ -2,6 +2,7 @@
 // Usage: node examples/report-verifier-check.mjs http://localhost:8000/examples/report-verifier.html
 import { chromium } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const url = process.argv[2] || 'http://localhost:8000/examples/report-verifier.html';
 mkdirSync('screenshots', { recursive: true });
@@ -35,6 +36,20 @@ try {
       await page.getByRole('button', { name: 'Kiểm chứng báo cáo' }).click();
       await page.getByRole('heading', { name: 'CHƯA ĐẠT' }).waitFor();
       console.log('[tamper] wrong page hash verdict: CHƯA ĐẠT');
+
+      await page.getByRole('button', { name: 'Nạp ví dụ' }).click();
+      const sampleHtml = await page.locator('#pageInput').inputValue();
+      const sampleReport = await page.locator('#reportInput').inputValue();
+      const rawHtml = sampleHtml.replace('</body>', '\r\n</body>');
+      const rawHash = createHash('sha256').update(rawHtml, 'utf8').digest('hex');
+      const oldHash = sampleReport.match(/SHA-256[^\n]*?`?([a-f0-9]{64})`?/i)?.[1];
+      if (!oldHash) throw new Error('Sample report has no SHA-256');
+      await page.locator('#pageFile').setInputFiles({ name: 'sample-crlf.html', mimeType: 'text/html', buffer: Buffer.from(rawHtml, 'utf8') });
+      await page.waitForFunction(() => document.querySelector('#pageMeta').textContent.includes('sample-crlf.html'));
+      await page.locator('#reportInput').fill(sampleReport.replace(oldHash, rawHash));
+      await page.getByRole('button', { name: 'Kiểm chứng báo cáo' }).click();
+      await page.getByRole('heading', { name: 'ĐẠT' }).waitFor();
+      console.log('[upload] CRLF bytes preserve SHA-256 through server API: ĐẠT');
     }
     await page.close();
   }

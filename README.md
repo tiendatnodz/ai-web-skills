@@ -43,11 +43,11 @@ người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy th
 | `docs/ASSET-AND-COPY-TRUTH.md` | Content provenance, asset rights, truthful mockups and UI states |
 | `docs/THIRD-PARTY-NOTICES.md` | Sources, attribution, license notes and adaptation boundaries |
 | `docs/REPORT-TEMPLATE.md` + `docs/REPORT-GUIDE.md` | Mandatory report template and how to verify reports |
-| `examples/report-verifier.html` + `examples/report-verifier-check.mjs` | [Live web verifier](https://ai-web-report-verifier-eight.vercel.app/) · source + real-browser responsive/tamper smoke test |
+| `examples/report-verifier.html` + `api/verify.js` | Browser verifier + same-origin Vercel API (`POST /api/verify`); deployment must include both |
 | `tools/generate-report.py` | Scaffold report with real checker output and page SHA-256 |
 | `tools/validate-skills.py` | Validate skill frontmatter, README count/routing, source notices and required license files |
 | `tools/verify-report.py` | CLI verifier: all 8 headings, exact checker counts, declared author, page hash |
-| `tools/test-report-verifier.py` + `tools/test-report-verifier-web.mjs` | CLI and browser smoke tests: correct report, tampered hash/count, missing section |
+| `tools/test-report-verifier.py`, `tools/test-report-verifier-web.mjs`, `tools/test-verifier-api.cjs` | CLI, UI/API fail-closed, and API contract/tamper/limits tests |
 
 ## Quick start / Bắt đầu nhanh
 
@@ -56,7 +56,10 @@ người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy th
 2. Fill `docs/DESIGN-BRIEF-TEMPLATE.md`; review assets/facts against
    `docs/ASSET-AND-COPY-TRUTH.md`.
 3. Audit the actual screen, design from product truth, build in the
-   detected stack, then follow `docs/AI-WORKFLOW.md`.
+   detected stack, then follow `docs/AI-WORKFLOW.md`. Framework work
+   (React, TypeScript, Tailwind, etc.) stays in its native project and
+   must pass its real production build; inspect the actual deploy output.
+   Do not turn an app task into a single-file mockup.
 
 ```bash
 # 1. Use the skills (Claude Code) — install both for visual work
@@ -76,7 +79,11 @@ node examples/playwright-check.mjs http://localhost:8000/examples/trang-gioi-thi
 python3 tools/generate-report.py path/to/page.html --name page-slug
 # Fill all remaining sections, then:
 python3 tools/verify-report.py path/to/page.html BAO-CAO-page-slug-YYYY-MM-DD.md
-# Must return ĐẠT. Also open examples/report-verifier.html for the browser verifier.
+# Must return ĐẠT. The hosted verifier also requires its /api/verify function.
+node tools/test-verifier-api.cjs
+# For local browser testing of UI + real API, use:
+node tools/verifier-dev-server.cjs 8000
+node examples/report-verifier-check.mjs http://localhost:8000/examples/report-verifier.html
 ```
 
 ## Example / Ví dụ

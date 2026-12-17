@@ -24,11 +24,26 @@ report that passes verification, and how to verify anyone's report.
 
 ## Verifying a report — web verifier
 
-Open `examples/report-verifier.html` in a browser:
+Deploy `examples/report-verifier.html` together with the Vercel
+function `api/verify.js`, then open the hosted page. The UI calls the
+same-origin `POST /api/verify`; it fails closed if the API is missing,
+returns an error, or has an invalid response. A file opened directly with
+`file://` has no same-origin API and cannot pass the final server gate.
 
-1. Paste (or upload) the page HTML into the left panel.
+Request contract: JSON `{ "pageHtml": "...", "reportMarkdown": "..." }`
+for pasted content. For an uploaded HTML file, send
+`{ "pageBytesBase64": "...", "reportMarkdown": "..." }` so SHA-256
+uses the original file bytes even when the browser normalizes CRLF lines.
+The API also accepts both fields together and rejects mismatched content.
+It returns JSON containing `verdict`, `checkedAt`, `pageSha256`,
+`checker`, `checks`, and `reportChecks`. Limits: 2 MB decoded page bytes
+(or page text) and 1 MB Markdown. A non-ĐẠT response is a failed gate,
+not something to override in the browser.
+
+1. Paste (or upload) the exact built-entry HTML into the left panel.
 2. Paste (or upload) the report MD into the right panel.
-3. Click **Kiểm chứng**. The verifier checks:
+3. Click **Kiểm chứng**. The browser's quick scan is mirrored by the
+   server endpoint; the server checks:
    - All 8 required headings present (EN/VI headings accepted)
    - Checker claim present and matching a fresh static scan of the page
    - Static scan has 0 FAIL / 0 WARN
@@ -45,11 +60,13 @@ cases, for example change the SHA-256 or a checker count.
 
 **Limits:** authorship is self-declared, not cryptographically
 verified. SHA-256 proves the report references these exact page bytes,
-not who created them or whether screenshots are genuine. The web tool
+not who created them or whether screenshots are genuine. The verifier
 checks that screenshot viewport sizes are mentioned, not the image
-pixels; visually open both screenshots yourself. It performs a
-browser-side mirror of the static checker; the terminal script is the
-source of truth for the exact repository checker version.
+pixels; visually open both screenshots yourself. Its HTML scan is static
+and cannot establish that a framework's linked CSS/JS or runtime
+interactions work; Playwright against the production build remains
+mandatory. The API is an independent server-side implementation, not a
+signature authority or a substitute for browser testing.
 
 ## Verifying a report — terminal
 

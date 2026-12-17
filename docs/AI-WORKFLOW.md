@@ -61,8 +61,36 @@ number sourced, no placeholders, no invented testimonials.
 ## Step 4 — Structure, then build in the detected stack
 
 First map each section/component to user question → truthful content →
-action → state. Follow the existing framework and component system;
-use a self-contained single file only when it fits the project/task.
+action → state. Detect the stack from manifests, lockfiles, source,
+and existing build scripts. Preserve the project's package manager,
+framework, routing, tests, and conventions. A single-file HTML page is
+valid only when it fits the actual task—not as a shortcut around an
+existing React, TypeScript, Tailwind, or other framework app.
+
+For framework projects (including React + TypeScript + Tailwind):
+
+1. Inspect `package.json`, the lockfile, framework config, routes,
+   environment-variable usage, and current tests. Do not replace a
+   working app with a mockup or static rewrite.
+2. Make changes in the native source tree and use the existing
+   component system. Add dependencies only when the task justifies
+   them; keep the lockfile in sync.
+3. Run the repository's production build (for example, `npm run build`)
+   using its existing package manager. Confirm the command exits zero
+   and that the configured output directory contains the real entry
+   HTML, required assets, and expected routes. Do not copy source into a
+   fabricated `index.html` and call that a build.
+4. Serve/test the production output or use the framework's production
+   preview. Test actual routes and interactions at desktop/mobile sizes;
+   inspect console, failed requests, asset loading, and overflow.
+5. Report the exact build command, output directory, and deployable
+   artifact(s). For SSR/server apps, identify the deployable framework
+   output/runtime and target platform; do not mislabel it as static HTML.
+
+The deliverable follows the detected framework's deploy contract.
+When a task explicitly requires HTML export, export from the actual
+production build and verify that export; otherwise do not force a
+single-file artifact.
 
 - Tokens first: semantic palette, type scale, spacing, radius, motion,
   and material tokens; avoid raw one-off values.
@@ -79,21 +107,30 @@ use a self-contained single file only when it fits the project/task.
 
 ## Step 5 — Static check
 
+Run repository-specific lint/typecheck/tests plus the static checker on
+the actual built entry artifact (not an unrelated source mockup):
+
 ```bash
-python3 tools/check.py your-page.html
+python3 tools/check.py path/to/built/index.html
 ```
 
-Strict mode: **0 FAIL, 0 WARN required.** Fix every warning
-immediately in the same session. Never ship with warnings
-"justified". Re-run until clean (see `skills/evidence-first`).
+For framework builds, record what the static HTML scan can and cannot
+see: linked styles, hydrated runtime DOM, route behavior, and bundled
+assets need the production browser pass in Step 6. Never imply that a
+static scan tested runtime behavior. Strict mode: **0 FAIL, 0 WARN**
+required for the checks that apply. Fix every warning immediately and
+re-run the same check (see `skills/evidence-first`).
 
 ## Step 6 — Playwright visual check (mandatory)
 
 Follow `docs/PLAYWRIGHT-GUIDE.md`:
 
+Serve the actual production output (or use the framework's production
+preview server), then run the Playwright check against its built route:
+
 ```bash
-python3 -m http.server 8000 &
-node examples/playwright-check.mjs http://localhost:8000/your-page.html
+# Example only: set this to the detected framework's production-preview command
+node examples/playwright-check.mjs http://localhost:4173/
 ```
 
 Capture 1440×900 and 390×844, plus 1024/768 or 320 CSS px when
@@ -131,10 +168,19 @@ Follow `skills/mandatory-report/SKILL.md`:
 1. Scaffold: `python3 tools/generate-report.py <page> --name <slug>`
 2. Fill all 8 sections from `docs/REPORT-TEMPLATE.md` with real
    tool output (checker, screenshots, fix list).
-3. Verify: `python3 tools/verify-report.py <page> <report.md>`
-   must print **ĐẠT** (exit 0). Or use the verifier web
-   `examples/report-verifier.html`.
-4. Present the report file to the user with its exact filename.
+3. Verify locally: `python3 tools/verify-report.py <built-entry.html> <report.md>`
+   must print **ĐẠT** (exit 0). Run the API contract test in this repo:
+   `node tools/test-verifier-api.cjs`.
+4. For a published verifier with the API deployed, POST the same exact
+   built HTML and report to its documented `/api/verify` endpoint. Save
+   the HTTP status, JSON verdict, and any failing reasons as evidence.
+   The web UI calls that endpoint itself and must fail closed when the
+   endpoint is unreachable. Never invent an endpoint or report a local
+   check as a server/API pass. If the production API has not been
+   deployed or its endpoint is unavailable, report this as a blocker;
+   do not claim the last API gate passed.
+5. Re-run all checks after fixes and present the report file to the user
+   with its exact filename, plus the verified build output path.
 
 No report = task not done. A report that fails verification means
 fix the page or the report, re-verify, re-send.

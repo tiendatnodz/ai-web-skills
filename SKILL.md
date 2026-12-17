@@ -42,9 +42,16 @@ record source/asset truth, and review using `docs/DESIGN-REVIEW-RUBRIC.md`.
 See `docs/THIRD-PARTY-NOTICES.md` for the sources and licensing boundaries
 behind the design synthesis.
 
-After the visual and static checks, finish with the mandatory report:
-run `tools/generate-report.py`, fill all 8 sections with real
-outputs, run `tools/verify-report.py` until it says ĐẠT, then present
-the report file. The verifier checks declared author and page SHA-256,
+Build in the detected stack and preserve its project: React,
+TypeScript, Tailwind, and other framework tasks require the real
+production build and deploy output, not a hand-written HTML replacement.
+Run the appropriate lint/typecheck/tests and browser checks against
+that build. Then finish with the mandatory report: run
+`tools/generate-report.py` on the actual built entry file, fill all 8
+sections with evidence, run `tools/verify-report.py` until it says ĐẠT,
+run `node tools/test-verifier-api.cjs`, and POST to the deployed
+verifier `/api/verify` for the final server gate. The UI must fail closed
+when that API is unavailable; never invent a success. Present the report
+file and exact deployable artifact path. The verifier checks declared author and page SHA-256,
 but those do not cryptographically prove identity; be explicit about
 that limitation and never imply it does.
