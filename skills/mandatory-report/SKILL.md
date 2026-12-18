@@ -36,10 +36,13 @@ deliverable, not an afterthought.
 
 ## What the report must contain (all sections, no exceptions)
 
-1. **Tổng quan** — what was built/changed, for whom, files changed.
+1. **Tổng quan** — what was built/changed, for whom, final single-HTML
+   artifact path, and any authorized backend/API boundary.
 2. **Reproduced / Tái hiện** — exact command/page/interaction + result.
-3. **Measured / Đo lường** — checker output (must be 0 FAIL, 0 WARN),
-   screenshot sizes viewed, timings. Paste real output, do not paraphrase.
+3. **Measured / Đo lường** — checker output on the exact final HTML
+   (must be 0 FAIL, 0 WARN where applicable), proof of self-contained
+   assets/offline behavior, screenshot sizes viewed, timings. Paste real
+   output, do not paraphrase.
 4. **Fixed / Đã sửa** — every warning/error found + the change that
    fixed it, in order. Include checker-bug fixes.
 5. **Re-verified / Kiểm tra lại** — same reproduction as (2), now

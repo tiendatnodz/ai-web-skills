@@ -63,6 +63,7 @@ for skill in skill_dirs:
         print(f"[FAIL] AGENTS route missing: {route.relative_to(ROOT)}")
         failures += 1
 required_docs = [
+    "docs/SINGLE-FILE-HTML-CONTRACT.md",
     "docs/DESIGN-BRIEF-TEMPLATE.md", "docs/DESIGN-REVIEW-RUBRIC.md",
     "docs/ASSET-AND-COPY-TRUTH.md", "docs/THIRD-PARTY-NOTICES.md",
     "NOTICE", "LICENSE.txt", "licenses/Apache-2.0.txt",
@@ -91,6 +92,29 @@ if "design-intelligence" not in master or "design-intelligence" not in agents:
     failures += 1
 else:
     print("[PASS] Master routing includes design-intelligence")
+
+contract_rel = "docs/SINGLE-FILE-HTML-CONTRACT.md"
+for label, text in [("SKILL.md", master), ("AGENTS.md", agents),
+                    ("README.md", readme),
+                    ("docs/AI-WORKFLOW.md", (ROOT / "docs/AI-WORKFLOW.md").read_text(encoding="utf-8"))]:
+    if contract_rel not in text:
+        print(f"[FAIL] {label} does not route through {contract_rel}")
+        failures += 1
+    else:
+        print(f"[PASS] {label} routes through single-file HTML contract")
+if "Do not run `npm run build`" not in master or "Do not run `npm run build`" not in agents:
+    print("[FAIL] Master instructions must explicitly prohibit npm run build")
+    failures += 1
+else:
+    print("[PASS] Master instructions prohibit npm run build")
+for rel, obsolete in [
+    ("README.md", "Do not turn an app task into a single-file mockup."),
+    ("docs/AI-WORKFLOW.md", "otherwise do not force a single-file artifact."),
+]:
+    text = (ROOT / rel).read_text(encoding="utf-8")
+    if obsolete in text:
+        print(f"[FAIL] Obsolete multi-file build rule remains in {rel}")
+        failures += 1
 
 print(f"\n{'FAIL' if failures else 'PASS'}: {failures} failure(s)")
 sys.exit(1 if failures else 0)

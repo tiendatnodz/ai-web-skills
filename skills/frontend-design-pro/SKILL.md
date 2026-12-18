@@ -38,13 +38,14 @@ typography, layout, and motion, specific to this brief. Take aesthetic
 risk if justified. Spend boldness in one place; keep everything around it
 quiet and disciplined.
 
-**Applicability:** this file contains recipes and project-local
-examples, not universal mandates. For existing apps/frameworks, preserve
-the detected stack; for brand directions that differ from the example,
-follow the user's brief. Use `skills/design-intelligence/SKILL.md` to
-resolve whether single-file/offline, liquid glass, a particular radius,
-fixed breakpoints, a canvas, or a motion recipe actually fits. Never
-force a specific example palette or feature into an unrelated page.
+**Applicability:** this file contains design recipes, not a license to
+ignore the master delivery contract. For an existing app/framework, inspect
+the source and preserve its real behavior, but package the frontend as one
+self-contained HTML file according to `docs/SINGLE-FILE-HTML-CONTRACT.md`;
+do not run `npm run build`. Follow the user's brief for brand direction.
+Use `skills/design-intelligence/SKILL.md` to resolve whether liquid glass,
+a particular radius, fixed breakpoints, a canvas, or a motion recipe fits.
+Never force an example palette or feature into an unrelated page.
 
 ## 1. Ground the design in the subject
 
@@ -253,10 +254,11 @@ Responsive is recomposition, not shrinking:
 - Pointer events for gestures; every gesture has a keyboard equivalent
   (`/ ` focuses chat, `Esc` closes menus, visible focus everywhere).
 - Live regions for async content (`aria-live="polite"` on chat logs).
-- Performance budget: preserve the existing project architecture.
-  For a requested self-contained page, avoid external requests; otherwise
-  add only the dependencies/assets the brief and product justify, with
-  fallbacks, licensing, and measurable cost considered.
+- Performance budget: keep the final single HTML self-contained; inline
+  only used CSS/JS/assets, prefer system fonts, and avoid runtime downloads.
+  Compile React/TS/Tailwind output directly into the file only when needed;
+  do not run `npm run build`. Keep any secure backend separate, never expose
+  secrets, and document approved network dependencies and their cost.
 - Print stylesheet: glass becomes plain, colours become ink-safe.
 - `forced-colors` support: borders and focus remain visible in Windows
   High Contrast.

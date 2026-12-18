@@ -58,80 +58,72 @@ Draft all copy before coding. Run it through:
 Verify content honesty (`skills/content-honesty/SKILL.md`): every
 number sourced, no placeholders, no invented testimonials.
 
-## Step 4 — Structure, then build in the detected stack
+## Step 4 — Preserve behavior, then package one HTML file
 
-First map each section/component to user question → truthful content →
-action → state. Detect the stack from manifests, lockfiles, source,
-and existing build scripts. Preserve the project's package manager,
-framework, routing, tests, and conventions. A single-file HTML page is
-valid only when it fits the actual task—not as a shortcut around an
-existing React, TypeScript, Tailwind, or other framework app.
+Map every section/component to user question → truthful content → action →
+state. Inspect the existing source, routes, data flows, assets, and tests to
+learn the real product; preserve required behavior, not a framework-specific
+multi-file delivery. The non-negotiable output contract is
+`docs/SINGLE-FILE-HTML-CONTRACT.md`.
 
-For framework projects (including React + TypeScript + Tailwind):
+- Final frontend artifact: one independently openable `.html` file with
+  inline CSS, browser JavaScript, and all required client-side assets.
+- Allowed web-source languages: HTML, CSS, JavaScript, TypeScript, Tailwind
+  CSS, and React. Compile TS/JSX and Tailwind output into inline browser
+  JavaScript/CSS. Bundle the React runtime; no CDN or sibling runtime files.
+- **Do not run `npm run build`.** Author simple work directly in HTML. If
+  transformation is necessary, invoke a narrow compiler directly (such as
+  esbuild or the Tailwind CLI), inline its output into the final HTML, and
+  remove temporary build files. Do not add a tool or dependency without a
+  demonstrated need.
+- Embed images/icons with inline SVG or `data:` URLs. Use system fonts. No
+  remote stylesheet, script, font, image, module, iframe, or CDN asset.
+- Do not silently omit a route, interaction, state, or data behavior from an
+  existing app to make bundling easier. Reimplement and test it in the file.
+- A browser file cannot contain secure server logic or secrets. If auth,
+  payments, private data, or a database requires a backend, preserve/build
+  that server separately only when authorized. Keep the frontend as one HTML
+  file; disclose each approved network/API dependency and never fake backend
+  success.
 
-1. Inspect `package.json`, the lockfile, framework config, routes,
-   environment-variable usage, and current tests. Do not replace a
-   working app with a mockup or static rewrite.
-2. Make changes in the native source tree and use the existing
-   component system. Add dependencies only when the task justifies
-   them; keep the lockfile in sync.
-3. Run the repository's production build (for example, `npm run build`)
-   using its existing package manager. Confirm the command exits zero
-   and that the configured output directory contains the real entry
-   HTML, required assets, and expected routes. Do not copy source into a
-   fabricated `index.html` and call that a build.
-4. Serve/test the production output or use the framework's production
-   preview. Test actual routes and interactions at desktop/mobile sizes;
-   inspect console, failed requests, asset loading, and overflow.
-5. Report the exact build command, output directory, and deployable
-   artifact(s). For SSR/server apps, identify the deployable framework
-   output/runtime and target platform; do not mislabel it as static HTML.
-
-The deliverable follows the detected framework's deploy contract.
-When a task explicitly requires HTML export, export from the actual
-production build and verify that export; otherwise do not force a
-single-file artifact.
-
-- Tokens first: semantic palette, type scale, spacing, radius, motion,
-  and material tokens; avoid raw one-off values.
-- Assets must be real, user-owned, appropriately licensed, or clearly
-  marked as illustrative stand-ins (`docs/ASSET-AND-COPY-TRUTH.md`).
-- One or two signature moments at most, justified by the subject; no
-  decorative effect pile.
-- Use system/Vietnamese-safe fonts when external font loading isn't
-  justified. Don't add external requests unless the brief needs them.
-- Motion only from named mechanisms and with reduced-motion behavior.
-- Accessibility and interaction states from the start; see
-  `skills/accessibility-first/SKILL.md` and
-  `skills/design-intelligence/SKILL.md`.
+Save the exact deliverable as `<slug>.html` (or `index.html` if required by
+the host). Temporary compiler output is not a deliverable and must not be
+referenced by the page. Do not label the artifact self-contained until it
+renders and its client-side interactions work without sibling files or
+unapproved network requests.
 
 ## Step 5 — Static check
 
-Run repository-specific lint/typecheck/tests plus the static checker on
-the actual built entry artifact (not an unrelated source mockup):
+Run repository tests and the strict static checker against the exact final
+HTML artifact (not a source mockup or an intermediate bundle):
 
 ```bash
-python3 tools/check.py path/to/built/index.html
+python3 tools/check.py dist/<slug>.html
 ```
 
-For framework builds, record what the static HTML scan can and cannot
-see: linked styles, hydrated runtime DOM, route behavior, and bundled
-assets need the production browser pass in Step 6. Never imply that a
-static scan tested runtime behavior. Strict mode: **0 FAIL, 0 WARN**
-required for the checks that apply. Fix every warning immediately and
-re-run the same check (see `skills/evidence-first`).
+Check that styles/scripts/assets are inline, no unresolved module imports or
+local sibling files remain, and no unapproved external dependency is needed.
+Record what the static scan cannot prove: runtime states, visual quality,
+keyboard operation, and interactions still need Playwright. Strict mode is
+**0 FAIL, 0 WARN** for applicable checks. Fix each warning and re-run; never
+hide an inapplicable check instead of recording its limit.
 
 ## Step 6 — Playwright visual check (mandatory)
 
 Follow `docs/PLAYWRIGHT-GUIDE.md`:
 
-Serve the actual production output (or use the framework's production
-preview server), then run the Playwright check against its built route:
+Serve the exact final HTML file locally (and only the explicitly approved
+backend, if the product requires one), then run Playwright against that file:
 
 ```bash
-# Example only: set this to the detected framework's production-preview command
-node examples/playwright-check.mjs http://localhost:4173/
+python3 -m http.server 8000 --directory dist
+node examples/playwright-check.mjs http://127.0.0.1:8000/<slug>.html
 ```
+
+Also block outbound requests or run offline to verify no unapproved runtime
+asset is fetched. The browser checks must target the same bytes whose SHA-256
+will appear in the final report—not a development server that substitutes
+other files.
 
 Capture 1440×900 and 390×844, plus 1024/768 or 320 CSS px when
 relevant. **View** desktop and mobile screenshots. Run browser-console,

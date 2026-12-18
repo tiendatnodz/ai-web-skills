@@ -25,14 +25,19 @@ Full guide: `docs/PLAYWRIGHT-GUIDE.md`. Ready scripts:
 
 ## The mandatory loop
 
-1. **Serve** the page locally: `python3 -m http.server 8000` or
-   `npx serve .` (file:// works for single-file pages, but a server is
-   closer to production).
+1. **Serve the exact final HTML artifact** locally, for example:
+   `python3 -m http.server 8000 --directory dist`. The source target must
+   be the packaged `.html` file, not an unbundled component/dev route.
+   A local server matches deployment path handling; `file://` may be used
+   for a separate offline-open check.
 2. **Screenshot** at 1440×900 (desktop) and 390×844 (mobile).
 3. **View the screenshots** (read the image files). Look for: lost side
    gutters, truncated labels, tags covering chips/dates, tiny figures,
    orphaned footer columns, blank sections, horizontal overflow.
-4. **Check console + network**: zero page errors, zero failed requests.
+4. **Check console + network**: zero page errors and failed requests; no
+   external/local asset loads are allowed. Explicitly authorized backend/API
+   calls are documented exceptions and must be tested separately. Also block
+   other outbound requests once to verify the standalone UI works offline.
 5. **Fix** the worst issue only, re-screenshot, repeat until clean.
 6. **Run the checker**: `python3 tools/check.py your-page.html`.
 
