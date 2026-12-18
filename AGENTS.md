@@ -29,32 +29,32 @@ for every task.
    review product fit, distinctive direction, and the anti-default list.
 3. Map user questions, content, actions and states. Draft human copy;
    verify every claim and do not invent facts.
-4. Preserve the detected app's real behavior, but package the frontend as
-   one self-contained HTML file under `docs/SINGLE-FILE-HTML-CONTRACT.md`.
-   Source code may use HTML/CSS/JavaScript/TypeScript/Tailwind/React; inline
-   all final CSS, browser JavaScript, and assets. Do not run `npm run build`.
-   If needed, invoke a narrow TSX/Tailwind compiler directly and inline its
-   output. Never turn an actual app into a decorative mockup; keep necessary
-   server/API behavior separate and never embed secrets. See
-   `docs/AI-WORKFLOW.md` Step 4.
-5. Run repository checks and `python3 tools/check.py <final-page.html>` on
-   the exact packaged file — strict 0 FAIL, 0 WARN for applicable checks.
-   Check that no sibling asset, remote runtime, unresolved import, or
-   unapproved network request is required. Record static-check limits.
-6. Serve/test that exact HTML file in Playwright at 1440×900 and 390×844,
-   plus narrow/intermediate sizes when relevant. Test with network blocked
-   except explicitly authorized APIs. **View** screenshots; test keyboard,
-   flows, console, requests, and overflow; fix and re-test.
-7. Scaffold the mandatory Markdown report from the exact final file:
-   `python3 tools/generate-report.py <final-page.html> --name <slug>`.
-   Fill all 8 sections with real evidence, declared author, exact SHA-256,
-   and screenshots.
+4. Create the complete editable source project required by the brief:
+   HTML/CSS or Tailwind, JavaScript/TypeScript, React where useful, and Node
+   `/api/*` routes when required. Preserve behavior; do not stop at one
+   decorative/static HTML file. Use real configured build commands only as
+   needed for validation/deployment, never as a substitute for source.
+   Keep server secrets out of browser code. See `docs/AI-WORKFLOW.md` Step 4
+   and `docs/DELIVERY-MODES.md`.
+5. Run the configured source-project tests/build/lint/type checks as
+   appropriate, then `python3 tools/check.py <entry.html>` where applicable.
+   Static HTML checks do not prove React runtime or API behavior; document
+   limits and fix all applicable WARN/FAIL results.
+6. Test the actual application routes and required API with Playwright at
+   1440×900 and 390×844 plus relevant sizes. **View** screenshots; test
+   keyboard, flows, console, requests, and overflow; fix and re-test.
+7. Scaffold the mandatory Markdown report from the actual entry/deployable
+   artifact. Fill all 8 sections with evidence, declared author, hash of the
+   referenced HTML artifact, screenshots, source tree, and API boundaries.
 8. Verify locally with `tools/verify-report.py` (must be ĐẠT). For the
-   verifier deliverable only, run `node tools/test-verifier-api.cjs` and
-   POST to `/api/verify` if the endpoint is tested and reachable; for other
-   sites do not invent an API gate. If any required gate is unavailable,
-   mark it blocked—not passed. Present the report and exact HTML artifact
-   path. See `docs/REPORT-GUIDE.md`.
+   verifier deliverable only, also run its API tests and POST to `/api/verify`
+   if tested/reachable. Never invent an API gate for unrelated sites. Mark
+   unavailable gates blocked, not passed.
+9. After source, QA, and report are ready, use `ask_user` to offer: full
+   source + Node/API, optional single-file HTML bundle, or both. Package and
+   test the selected mode; do not flatten the project before this choice.
+   Present the report and exact source/artifact paths. See
+   `docs/REPORT-GUIDE.md` and `docs/DELIVERY-MODES.md`.
 
 Full workflow: `docs/AI-WORKFLOW.md`. Playwright details:
 `docs/PLAYWRIGHT-GUIDE.md`. Checklist: `docs/CHECKLIST.md`.

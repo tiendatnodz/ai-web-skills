@@ -48,13 +48,13 @@ Write five plain facts before code:
 
 Inspect the repository (`package.json`, lockfiles, framework config,
 and entry files) to understand the source and preserve its real behavior
-and working states during redesign. The source stack is evidence, not a
-change to this repo's required delivery shape: package the frontend as one
-self-contained HTML file under `docs/SINGLE-FILE-HTML-CONTRACT.md`; do not
-run `npm run build`. Never silently assume a framework or invent a feature,
-metric, customer, price, location, quote, or product screenshot. Ask if an
-unknown blocks a factual decision; otherwise use accurate neutral copy and
-log the omission.
+and working states during redesign. Create the complete editable project
+in the appropriate source stack before choosing a packaging mode; follow
+`docs/DELIVERY-MODES.md`. A real configured build may be run for validation,
+but it does not replace source files in the handoff. Never silently assume
+a framework or invent a feature, metric, customer, price, location, quote,
+or product screenshot. Ask if an unknown blocks a factual decision;
+otherwise use accurate neutral copy and log the omission.
 
 If this is a redesign, capture the original in a real browser first
 when possible. List working behavior and content to preserve before
@@ -234,8 +234,9 @@ checks and actual contrast calculation for claims.
 Follow `skills/playwright-visual-check/SKILL.md` and
 `docs/PLAYWRIGHT-GUIDE.md`:
 
-1. Serve and run the exact final self-contained HTML file. Use the existing
-   app/route only as a baseline when comparing behavior during a redesign.
+1. Run the actual source app and routes; test required APIs separately.
+   Use the original route as a baseline when comparing a redesign. If the
+   user later selects a standalone bundle, inspect that export separately.
 2. Capture desktop/mobile screenshots and any critical states.
 3. Actually view them. Record a short issue list tied to evidence.
 4. Check console errors, failed requests, overflow, keyboard path,

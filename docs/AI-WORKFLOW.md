@@ -58,72 +58,64 @@ Draft all copy before coding. Run it through:
 Verify content honesty (`skills/content-honesty/SKILL.md`): every
 number sourced, no placeholders, no invented testimonials.
 
-## Step 4 — Preserve behavior, then package one HTML file
+## Step 4 — Create the complete, editable source project
 
-Map every section/component to user question → truthful content → action →
+Map each section/component to user question → truthful content → action →
 state. Inspect the existing source, routes, data flows, assets, and tests to
-learn the real product; preserve required behavior, not a framework-specific
-multi-file delivery. The non-negotiable output contract is
-`docs/SINGLE-FILE-HTML-CONTRACT.md`.
+understand the real product and preserve its behavior. Follow
+`docs/DELIVERY-MODES.md`: build the actual source project first, not just a
+single HTML export.
 
-- Final frontend artifact: one independently openable `.html` file with
-  inline CSS, browser JavaScript, and all required client-side assets.
-- Allowed web-source languages: HTML, CSS, JavaScript, TypeScript, Tailwind
-  CSS, and React. Compile TS/JSX and Tailwind output into inline browser
-  JavaScript/CSS. Bundle the React runtime; no CDN or sibling runtime files.
-- **Do not run `npm run build`.** Author simple work directly in HTML. If
-  transformation is necessary, invoke a narrow compiler directly (such as
-  esbuild or the Tailwind CLI), inline its output into the final HTML, and
-  remove temporary build files. Do not add a tool or dependency without a
-  demonstrated need.
-- Embed images/icons with inline SVG or `data:` URLs. Use system fonts. No
-  remote stylesheet, script, font, image, module, iframe, or CDN asset.
-- Do not silently omit a route, interaction, state, or data behavior from an
-  existing app to make bundling easier. Reimplement and test it in the file.
-- A browser file cannot contain secure server logic or secrets. If auth,
-  payments, private data, or a database requires a backend, preserve/build
-  that server separately only when authorized. Keep the frontend as one HTML
-  file; disclose each approved network/API dependency and never fake backend
-  success.
+- Create every real source file the brief requires: HTML entry, CSS/Tailwind,
+  JavaScript/TypeScript, React components when useful, package/config files
+  when the stack needs them, and Node `/api/*` routes when a backend is
+  required. Do not create boilerplate files that the app does not need.
+- Use the smallest appropriate existing stack and keep the source editable.
+  A production build such as `npm run build` may be run when the configured
+  framework requires it for verification/deployment, but it is never a
+  substitute for authoring or handing over the complete source tree.
+- Preserve real routes, states, accessibility, and data flow; never replace
+  an app with a decorative mockup to simplify delivery.
+- Do not put server logic, private keys, or secrets in browser code. If the
+  task needs a database, auth, payment, or private API, keep the authorized
+  Node/backend boundary explicit and test the actual endpoint. Never fake
+  server success.
+- Keep any optional standalone HTML export as a separate packaging step
+  after the complete source is built and tested. A bundle can contain only
+  browser code; server/API behavior remains separately deployed.
 
-Save the exact deliverable as `<slug>.html` (or `index.html` if required by
-the host). Temporary compiler output is not a deliverable and must not be
-referenced by the page. Do not label the artifact self-contained until it
-renders and its client-side interactions work without sibling files or
-unapproved network requests.
+## Step 5 — Source and entry checks
 
-## Step 5 — Static check
-
-Run repository tests and the strict static checker against the exact final
-HTML artifact (not a source mockup or an intermediate bundle):
+Run the source project's configured tests, lint/type checks, and its real
+production build when the stack requires one. Also run the repository static
+checker on the relevant HTML entry:
 
 ```bash
-python3 tools/check.py dist/<slug>.html
+python3 tools/check.py path/to/entry.html
 ```
 
-Check that styles/scripts/assets are inline, no unresolved module imports or
-local sibling files remain, and no unapproved external dependency is needed.
-Record what the static scan cannot prove: runtime states, visual quality,
-keyboard operation, and interactions still need Playwright. Strict mode is
-**0 FAIL, 0 WARN** for applicable checks. Fix each warning and re-run; never
-hide an inapplicable check instead of recording its limit.
+Strict mode is **0 FAIL, 0 WARN** for applicable checks. Record what static
+HTML scanning cannot prove: hydrated components, API behavior, keyboard
+operation, runtime state, and visual quality. Fix each warning and rerun; do
+not hide an inapplicable check instead of recording its limit.
 
 ## Step 6 — Playwright visual check (mandatory)
 
 Follow `docs/PLAYWRIGHT-GUIDE.md`:
 
-Serve the exact final HTML file locally (and only the explicitly approved
-backend, if the product requires one), then run Playwright against that file:
+Run the actual app, not only a static HTML export. Use the source project's
+documented dev/preview command and exercise its real routes and Node API.
+For a simple static project, a local server is sufficient:
 
 ```bash
-python3 -m http.server 8000 --directory dist
-node examples/playwright-check.mjs http://127.0.0.1:8000/<slug>.html
+python3 -m http.server 8000
+node examples/playwright-check.mjs http://127.0.0.1:8000/<entry>.html
 ```
 
-Also block outbound requests or run offline to verify no unapproved runtime
-asset is fetched. The browser checks must target the same bytes whose SHA-256
-will appear in the final report—not a development server that substitutes
-other files.
+When a backend is required, start that authorized service separately and
+verify the real same-origin `/api/*` calls or the documented API origin. For
+an offline/static page, block network and verify no required assets are fetched.
+After the source app passes, test any optional packaged HTML independently.
 
 Capture 1440×900 and 390×844, plus 1024/768 or 320 CSS px when
 relevant. **View** desktop and mobile screenshots. Run browser-console,
@@ -153,16 +145,16 @@ Record in `skills/evidence-first/SKILL.md` format:
 - Re-verified: same reproduction, now passing
 - Not verified: what could not be checked and why
 
-## Step 9 — Mandatory report (last step, always)
+## Step 9 — Report, ask delivery mode, and hand off
 
 Follow `skills/mandatory-report/SKILL.md`:
 
-1. Scaffold: `python3 tools/generate-report.py <page> --name <slug>`
+1. Scaffold: `python3 tools/generate-report.py <entry.html> --name <slug>`
 2. Fill all 8 sections from `docs/REPORT-TEMPLATE.md` with real
    tool output (checker, screenshots, fix list).
-3. Verify locally: `python3 tools/verify-report.py <built-entry.html> <report.md>`
-   must print **ĐẠT** (exit 0). Run the API contract test in this repo:
-   `node tools/test-verifier-api.cjs`.
+3. Verify locally: `python3 tools/verify-report.py <entry.html> <report.md>`
+   must print **ĐẠT** (exit 0). Run `node tools/test-verifier-api.cjs` only
+   when the current task changes the report verifier or its API.
 4. For a published verifier with the API deployed, POST the same exact
    built HTML and report to its documented `/api/verify` endpoint. Save
    the HTTP status, JSON verdict, and any failing reasons as evidence.
@@ -171,8 +163,13 @@ Follow `skills/mandatory-report/SKILL.md`:
    check as a server/API pass. If the production API has not been
    deployed or its endpoint is unavailable, report this as a blocker;
    do not claim the last API gate passed.
-5. Re-run all checks after fixes and present the report file to the user
-   with its exact filename, plus the verified build output path.
+5. Re-run checks after fixes. Once the complete source app, QA, and report
+   are ready, use `ask_user` to offer: keep the full source + Node/API,
+   package an optional self-contained HTML bundle, or deliver both. Do not
+   choose silently. If a bundle is selected, generate it now, test its exact
+   bytes, update and re-verify the report, then present the selected source
+   tree/artifact paths and report. If source/API is selected, do not flatten
+   the project into one HTML file.
 
 No report = task not done. A report that fails verification means
 fix the page or the report, re-verify, re-send.

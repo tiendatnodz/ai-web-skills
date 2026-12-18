@@ -39,13 +39,14 @@ risk if justified. Spend boldness in one place; keep everything around it
 quiet and disciplined.
 
 **Applicability:** this file contains design recipes, not a license to
-ignore the master delivery contract. For an existing app/framework, inspect
-the source and preserve its real behavior, but package the frontend as one
-self-contained HTML file according to `docs/SINGLE-FILE-HTML-CONTRACT.md`;
-do not run `npm run build`. Follow the user's brief for brand direction.
-Use `skills/design-intelligence/SKILL.md` to resolve whether liquid glass,
-a particular radius, fixed breakpoints, a canvas, or a motion recipe fits.
-Never force an example palette or feature into an unrelated page.
+ignore the master source-first workflow. For an existing app/framework,
+inspect the source and preserve its real behavior; create and test the full
+editable project before asking which packaging mode to deliver. Follow the
+user's brief for brand direction and `docs/DELIVERY-MODES.md` for the final
+source/bundle choice. Use `skills/design-intelligence/SKILL.md` to resolve
+whether liquid glass, a particular radius, fixed breakpoints, a canvas, or a
+motion recipe fits. Never force an example palette or feature into an
+unrelated page.
 
 ## 1. Ground the design in the subject
 
@@ -254,11 +255,11 @@ Responsive is recomposition, not shrinking:
 - Pointer events for gestures; every gesture has a keyboard equivalent
   (`/ ` focuses chat, `Esc` closes menus, visible focus everywhere).
 - Live regions for async content (`aria-live="polite"` on chat logs).
-- Performance budget: keep the final single HTML self-contained; inline
-  only used CSS/JS/assets, prefer system fonts, and avoid runtime downloads.
-  Compile React/TS/Tailwind output directly into the file only when needed;
-  do not run `npm run build`. Keep any secure backend separate, never expose
-  secrets, and document approved network dependencies and their cost.
+- Performance budget: optimize the actual source app and its required
+  runtime. Use system fonts or licensed assets, avoid unnecessary downloads,
+  and measure the effect of dependencies. Keep backend secrets server-side.
+  If a single-file export is selected, separately inline its client CSS/JS/
+  assets and document any backend calls and bundle-size tradeoffs.
 - Print stylesheet: glass becomes plain, colours become ink-safe.
 - `forced-colors` support: borders and focus remain visible in Windows
   High Contrast.

@@ -25,11 +25,10 @@ Full guide: `docs/PLAYWRIGHT-GUIDE.md`. Ready scripts:
 
 ## The mandatory loop
 
-1. **Serve the exact final HTML artifact** locally, for example:
-   `python3 -m http.server 8000 --directory dist`. The source target must
-   be the packaged `.html` file, not an unbundled component/dev route.
-   A local server matches deployment path handling; `file://` may be used
-   for a separate offline-open check.
+1. **Run the actual source app** using its documented dev/preview command
+   and test the real routes/API. For a simple static page, serve the source
+   entry with `python3 -m http.server 8000`. If the user selects a packaged
+   HTML bundle, test that exported file separately after packaging.
 2. **Screenshot** at 1440×900 (desktop) and 390×844 (mobile).
 3. **View the screenshots** (read the image files). Look for: lost side
    gutters, truncated labels, tags covering chips/dates, tiny figures,

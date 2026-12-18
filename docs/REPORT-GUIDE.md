@@ -62,11 +62,12 @@ cases, for example change the SHA-256 or a checker count.
 verified. SHA-256 proves the report references these exact page bytes,
 not who created them or whether screenshots are genuine. The verifier
 checks that screenshot viewport sizes are mentioned, not the image
-pixels; visually open both screenshots yourself. The HTML scan is static
-and cannot establish that inline JavaScript interactions, offline behavior,
-or visual quality work; Playwright against the exact final self-contained
-HTML remains mandatory. The API is an independent server-side implementation,
-not a signature authority or a substitute for browser testing.
+pixels; visually open both screenshots yourself. A static HTML scan cannot
+establish that framework runtime, linked assets, API routes, or interactions
+work. Playwright against the actual source app and routes remains mandatory;
+if a single-file bundle is selected, test that export separately. The API is
+an independent server-side implementation, not a signature authority or a
+substitute for browser testing.
 
 ## Verifying a report — terminal
 

@@ -32,7 +32,7 @@ người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy th
 | File | Purpose |
 |------|---------|
 | `AGENTS.md` | Instructions AI agents read first (Claude Code, Cursor…) |
-| `docs/SINGLE-FILE-HTML-CONTRACT.md` | Required one-file HTML packaging rules, compiler path, backend boundary, and QA gates |
+| `docs/DELIVERY-MODES.md` | Source-first project rules, optional HTML bundle, Node/API boundaries, and final delivery-mode question |
 | `docs/AI-WORKFLOW.md` | Product truth → brief → structure/copy → single-file package → browser review → report |
 | `docs/PLAYWRIGHT-GUIDE.md` | Full Playwright guide for AI: install, screenshots, MCP, CI |
 | `docs/CHECKLIST.md` | Master ship-ready checklist |
@@ -56,13 +56,11 @@ người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy th
    `frontend-design-pro` for visual web work.
 2. Fill `docs/DESIGN-BRIEF-TEMPLATE.md`; review assets/facts against
    `docs/ASSET-AND-COPY-TRUTH.md`.
-3. Audit the actual screen and preserve its real behavior. Package the
-   frontend as one self-contained HTML file using
-   `docs/SINGLE-FILE-HTML-CONTRACT.md`. React, TypeScript, and Tailwind are
-   allowed authoring tools; compile and inline their output directly when
-   needed. Do not run `npm run build`, omit working features, or embed
-   server secrets. Keep necessary backend/API behavior separate and disclose
-   any required network dependency.
+3. Audit the actual screen and preserve its real behavior. Build the complete
+   editable source project—including its React/TypeScript/Tailwind files and
+   Node API routes when needed—using `docs/DELIVERY-MODES.md`. Test the actual
+   app; then ask whether to keep full source/API, add a single-file HTML
+   bundle, or deliver both. Never omit features, fake APIs, or embed secrets.
 
 ```bash
 # 1. Use the skills (Claude Code) — install both for visual work
