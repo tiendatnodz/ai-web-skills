@@ -63,7 +63,7 @@ for skill in skill_dirs:
         print(f"[FAIL] AGENTS route missing: {route.relative_to(ROOT)}")
         failures += 1
 required_docs = [
-    "docs/DELIVERY-MODES.md",
+    "docs/DELIVERY-MODES.md", "docs/PREMIUM-DESIGN-BAR.md",
     "docs/DESIGN-BRIEF-TEMPLATE.md", "docs/DESIGN-REVIEW-RUBRIC.md",
     "docs/ASSET-AND-COPY-TRUTH.md", "docs/THIRD-PARTY-NOTICES.md",
     "NOTICE", "LICENSE.txt", "licenses/Apache-2.0.txt",
@@ -109,6 +109,14 @@ for label, text in [("SKILL.md", master), ("AGENTS.md", agents),
         failures += 1
     else:
         print(f"[PASS] {label} includes the final delivery-mode question")
+premium_doc = "docs/PREMIUM-DESIGN-BAR.md"
+for label, text in [("SKILL.md", master), ("AGENTS.md", agents),
+                    ("README.md", readme), ("docs/AI-WORKFLOW.md", workflow)]:
+    if premium_doc not in text:
+        print(f"[FAIL] {label} does not route visual tasks through {premium_doc}")
+        failures += 1
+    else:
+        print(f"[PASS] {label} routes visual tasks through premium design bar")
 legacy_single_file_rules = [
     "package the frontend as one self-contained HTML file",
     "Final frontend artifact: one independently openable",

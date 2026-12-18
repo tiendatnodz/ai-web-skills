@@ -60,10 +60,13 @@ a single-file HTML bundle, or both.**
   and test the exact exported HTML. If full source/API is selected, retain
   the app structure and tested routes. If both, verify both outputs.
 
-For all design tasks, use the product-specific brief template, record
-source/asset truth, and review using `docs/DESIGN-REVIEW-RUBRIC.md`. See
-`docs/THIRD-PARTY-NOTICES.md` for sources and licensing boundaries behind the
-design synthesis.
+For all design tasks, use the product-specific brief template, choose and
+justify the palette when the user gives creative freedom, and follow the
+mandatory craft gate in `docs/PREMIUM-DESIGN-BAR.md`. Treat supplied images
+as design evidence: extract useful principles, adapt them to the actual
+product, and do not blindly clone. Record source/asset truth and review using
+`docs/DESIGN-REVIEW-RUBRIC.md`. See `docs/THIRD-PARTY-NOTICES.md` for sources
+and licensing boundaries behind the design synthesis.
 
 ## Final verification and delivery
 

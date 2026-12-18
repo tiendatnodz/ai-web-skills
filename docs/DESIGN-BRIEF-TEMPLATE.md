@@ -1,8 +1,9 @@
 # Product-specific design brief
 
 Copy for each new page or meaningful redesign. Pair with the 16-field
-brief in `skills/frontend-design-pro/SKILL.md`; this is the design
-intelligence layer, not a replacement for implementation details.
+brief in `skills/frontend-design-pro/SKILL.md` and the mandatory craft bar
+in `docs/PREMIUM-DESIGN-BAR.md`; this is the design-intelligence layer, not
+a replacement for implementation details.
 
 ## Product truth
 
@@ -32,7 +33,14 @@ intelligence layer, not a replacement for implementation details.
 - One signature moment; why it belongs:
 - What should remain quiet:
 - Existing brand colors/assets to retain:
+- Dominant tone/palette selected by agent if unconstrained, and rationale:
 - User-specific visual constraints:
+
+### Supplied-reference translation (fill when a screenshot/image is given)
+
+| Cue in reference | Meaning / mood | Adaptation to this product | What not to copy / defect to improve |
+|---|---|---|---|
+| | | | |
 
 ## Design system decisions
 

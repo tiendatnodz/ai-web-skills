@@ -24,7 +24,8 @@ Use the template in `skills/frontend-design-pro/SKILL.md` §2:
 
 1. Subject / audience / job
 2. Concept (named)
-3. Palette — 4–6 named hex values, each with a job
+3. Palette — agent-selected 4–6 named hex values with roles and a
+   product/audience rationale; ask only if brand constraints block a choice
 4. Type — families, roles, scale, line length
 5. Radius system — one panel radius in px, pills justified
 6. Layout — ASCII wireframe + alignment
@@ -38,6 +39,11 @@ Use the template in `skills/frontend-design-pro/SKILL.md` §2:
 14. Accessibility — focus, contrast, reduced motion, live regions
 15. Engineering floors — canvas DPR, loop pause, keyboard parity
 16. Self-check — screenshot sizes, fix list, checker script
+
+If the user supplied screenshots, record reference cue → meaning → product
+adaptation → what not to copy in the brief. Keep structural/material
+qualities that fit; improve legibility and accessibility defects rather
+than copying them. Follow `docs/PREMIUM-DESIGN-BAR.md`.
 
 Review the brief against the ban list (§4 of the skill) and the
 product-fit test in `design-intelligence`: could this direction be
@@ -128,10 +134,11 @@ never claim to have viewed an image you could not see. See
 
 ## Step 7 — Design review (no score theatre)
 
-Follow `skills/design-review/SKILL.md` and
-`docs/DESIGN-REVIEW-RUBRIC.md`: known failure list, product/brief fit,
-visible interface states, keyboard/reduced motion, responsive behavior,
-and asset/copy truth. Point out the evidence. Preserve working behavior
+Follow `skills/design-review/SKILL.md`,
+`docs/DESIGN-REVIEW-RUBRIC.md`, and `docs/PREMIUM-DESIGN-BAR.md`: known
+failure list, product/brief fit, supplied-reference translation, visual
+craft, visible interface states, keyboard/reduced motion, responsive
+behavior, and asset/copy truth. Point out the evidence. Preserve working behavior
 on redesigns; call a preference a preference. Do not average a serious
 accessibility or product-truth blocker into a flattering score.
 

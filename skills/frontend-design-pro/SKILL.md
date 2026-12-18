@@ -23,9 +23,9 @@ Claude Fable 5.2 (released 2026-11-09) proved in public tests:
   89.3%, FrontierCode 2.0 at 49.1%. Fable 5.2 checks its own pages in a
   browser at 1440px and 390px and fixes gutters, truncated labels, and
   orphaned footer columns before finishing.
-- **Tells to eliminate:** cream backgrounds, serif + one slanted headline
-  word, monospace labels, pill buttons everywhere, invented statistics,
-  `PLACEHOLDER` labels, and extra labels/subheaders where less is more.
+- **Tells to eliminate:** automatic cream + terracotta palettes, serif + one
+  slanted headline word, monospace labels, pill buttons everywhere, invented
+  statistics, `PLACEHOLDER` labels, and extra labels/subheaders where less is more.
 - **Evidence:** with the original skill, Fable 5.2 finished a 5-page
   gallery in 43 min / 203 turns / $20.52; without it, 62 min / 387 turns /
   $41.13. A written brief is not decoration — it is the cheapest quality
@@ -43,10 +43,11 @@ ignore the master source-first workflow. For an existing app/framework,
 inspect the source and preserve its real behavior; create and test the full
 editable project before asking which packaging mode to deliver. Follow the
 user's brief for brand direction and `docs/DELIVERY-MODES.md` for the final
-source/bundle choice. Use `skills/design-intelligence/SKILL.md` to resolve
-whether liquid glass, a particular radius, fixed breakpoints, a canvas, or a
-motion recipe fits. Never force an example palette or feature into an
-unrelated page.
+source/bundle choice. Use `skills/design-intelligence/SKILL.md` and the
+mandatory visual craft gate `docs/PREMIUM-DESIGN-BAR.md` to choose a palette,
+translate supplied references, and resolve whether liquid glass, soft relief,
+a particular radius, fixed breakpoints, a canvas, or a motion recipe fits.
+Never force an example palette or feature into an unrelated page.
 
 ## 1. Ground the design in the subject
 
@@ -77,6 +78,25 @@ for financial analysts. Build with the brief's real content throughout.
 
 If your concept cannot be named in one sentence, it is not a concept yet.
 
+## Reference-image protocol — extract the idea, then design for this product
+
+When the user supplies a screenshot or visual example, inspect it before
+coding and write down: (1) its composition, (2) what its material/color/type
+communicates, (3) which cue helps the target product, and (4) what should not
+be copied. Reuse design principles, not pixels or unrelated copy.
+
+A supplied sign-in/sign-up reference might suggest a balanced split panel,
+generous negative space, soft matte relief, sculpted input fields, geometric
+surface accents, and a dark action anchor. Those are optional cues for a calm
+authentication flow—not a universal auth template or mandated cream palette.
+A warm light canvas may fit when paired with legible ink and a reasoned brand
+mood; avoid the automatic cream+terracotta combination. Correct weak
+contrast, tiny text, focus ambiguity, or fake social controls rather than
+reproducing defects.
+
+Use `docs/PREMIUM-DESIGN-BAR.md`'s cue → meaning → adaptation → not-copied
+table for the brief and the final visual review.
+
 ## 2. The build brief — write it before any code
 
 Sixteen fields, specific down to hex values, font stacks, and
@@ -86,7 +106,7 @@ milliseconds. A brief that says "modern and clean" is not a brief.
 |---|-------|--------------|
 | 1 | Subject / audience / job | One sentence each |
 | 2 | Concept | Archetype or tradition, named |
-| 3 | Palette | 4–6 named hex values + where each is used |
+| 3 | Palette | Agent-selected 4–6 named hex values + semantic use + why they fit product/audience; user-specified brand colors win |
 | 4 | Type | Families, roles, scale, line-height, max line length |
 | 5 | Radius system | One panel radius in px; state what pills are for, if used |
 | 6 | Layout | ASCII wireframe + alignment (left/center/justified) |

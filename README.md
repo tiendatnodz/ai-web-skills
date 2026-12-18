@@ -41,6 +41,7 @@ người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy th
 | `docs/TROUBLESHOOTING.md` | Playwright, glass, mobile, checker fixes |
 | `docs/DESIGN-BRIEF-TEMPLATE.md` | Product facts, audience, experience map, token decisions, responsive plan |
 | `docs/DESIGN-REVIEW-RUBRIC.md` | Evidence-led review across product fit, design, a11y, mobile, engineering |
+| `docs/PREMIUM-DESIGN-BAR.md` | Mandatory art direction, visual craft, reference translation, and screenshot proof gate |
 | `docs/ASSET-AND-COPY-TRUTH.md` | Content provenance, asset rights, truthful mockups and UI states |
 | `docs/THIRD-PARTY-NOTICES.md` | Sources, attribution, license notes and adaptation boundaries |
 | `docs/REPORT-TEMPLATE.md` + `docs/REPORT-GUIDE.md` | Mandatory report template and how to verify reports |
@@ -54,8 +55,9 @@ người thật. Mở `AGENTS.md` để AI đọc hướng dẫn, hoặc copy th
 
 1. Read `AGENTS.md` and load `design-intelligence` +
    `frontend-design-pro` for visual web work.
-2. Fill `docs/DESIGN-BRIEF-TEMPLATE.md`; review assets/facts against
-   `docs/ASSET-AND-COPY-TRUTH.md`.
+2. Fill `docs/DESIGN-BRIEF-TEMPLATE.md`; let the agent choose and justify
+   the palette when given freedom. Follow `docs/PREMIUM-DESIGN-BAR.md` and
+   review assets/facts against `docs/ASSET-AND-COPY-TRUTH.md`.
 3. Audit the actual screen and preserve its real behavior. Build the complete
    editable source project—including its React/TypeScript/Tailwind files and
    Node API routes when needed—using `docs/DELIVERY-MODES.md`. Test the actual

@@ -1,7 +1,8 @@
 # Design review rubric — concrete evidence, no vibes score
 
-Use this for a self-review before handoff. It is a structured prompt,
-not an automatic quality certificate or a single averaged score.
+Use this for a self-review before handoff, together with
+`docs/PREMIUM-DESIGN-BAR.md`. It is a structured prompt, not an automatic
+quality certificate or a single averaged score.
 Every finding must point to an element, route/state, screenshot, source
 fact, or tool output. Use `docs/CHECKLIST.md` for the ship gate.
 
@@ -17,6 +18,12 @@ fact, or tool output. Use `docs/CHECKLIST.md` for the ship gate.
 
 - The direction is traceable to product, audience, context, assets, or
   brand — not to a trend prompt alone.
+- If creative freedom was granted, the agent chose and justified a palette
+  rather than asking the user to make routine taste decisions. User-specified
+  brand colors and other explicit constraints remain authoritative.
+- If references were supplied, their useful compositional/material cues are
+  translated into this product; the page does not blindly clone unrelated
+  copy/proportions or repeat visible contrast/usability defects.
 - The same concept would not fit several unrelated products unchanged.
 - One intentional focal moment; surrounding chrome supports it.
 - Color/material is purposeful. Liquid glass is used only where

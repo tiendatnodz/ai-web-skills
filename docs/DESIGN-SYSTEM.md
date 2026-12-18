@@ -59,6 +59,42 @@ scales coherent, but permit optical alignment and platform-native
 control geometry where needed. Don't turn the token system into a ban
 on necessary exceptions; make exceptions explicit and testable.
 
+## Soft relief / neumorphism (optional material)
+
+Use this only when a tactile, calm interface suits the product (for example,
+a focused authentication flow). It is a surface recipe, not a palette or a
+complete layout. Derive the canvas and text colors from the brief; give form
+fields enough boundary/contrast to remain obvious, and preserve a separate
+visible keyboard-focus ring.
+
+```css
+/* Illustrative geometry only; replace with measured semantic tokens. */
+.surface-raised {
+  background: var(--surface);
+  border: 1px solid var(--surface-edge);
+  box-shadow:
+    10px 12px 26px rgba(24, 34, 42, .10),
+    -8px -8px 22px rgba(255, 255, 255, .82);
+}
+.field-inset {
+  background: var(--surface);
+  border: 1px solid var(--field-edge);
+  box-shadow:
+    inset 4px 5px 9px rgba(24, 34, 42, .08),
+    inset -4px -4px 8px rgba(255, 255, 255, .72);
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+```
+
+Use relief on a few meaningful surfaces, not every control. Do not let
+shadows replace a real focus indicator, semantic validation state, or legible
+border. Check contrast and the effect at mobile sizes. In dark themes, design
+new shadow tokens against that actual canvas instead of reusing light-mode
+values. Do not use this recipe by default for unrelated products.
+
 ## Glass tokens
 
 ```css

@@ -15,8 +15,9 @@ license: MIT
 Use this with `skills/frontend-design-pro/SKILL.md`. That skill owns
 our 16-field build brief and local design floors. This skill owns the
 synthesis: product understanding → evidence-backed direction →
-structure and tokens → implementation → critique. For non-visual
-backend work, skip it.
+structure and tokens → implementation → critique. Apply
+`docs/PREMIUM-DESIGN-BAR.md` as a mandatory quality gate for visual work.
+For non-visual backend work, skip it.
 
 ## Authority order — resolve conflicts before designing
 
@@ -122,6 +123,28 @@ Use design dials as internal controls, not a recipe:
 Choose values deliberately and note them in the brief. A dashboard
 usually benefits from legible density and quiet chrome; a campaign page
 may use more expressive composition. Neither is a hard law.
+
+### Agent-owned palette and premium finish
+
+When the user gives creative freedom, independently choose the dominant
+palette from product, audience, material, brand evidence, and usage context.
+State why it fits and define semantic tokens. Do not ask the user to pick
+routine color values. Ask only when brand/legal constraints, product facts,
+or accessibility requirements leave a consequential unresolved choice.
+
+A polished design is mandatory, but “premium” is not a license for effects
+piled on top. Apply `docs/PREMIUM-DESIGN-BAR.md`: precise hierarchy, custom
+composition, coherent type and surface craft, polished form/control states,
+responsive reflow, and measured accessibility. Spend visual boldness on one
+or two purposeful signature details; remove decorative elements that carry
+no product or interaction meaning.
+
+For supplied references, extract the design cue and its purpose, then adapt
+it to the product; never trace/copy the entire layout by default. The provided
+soft-relief authentication reference is one possible material/layout language
+(split form, gentle matte surface, sculpted controls, dark action anchor), not
+a universal palette or page template. Preserve its useful mood only when it
+fits; correct any weak contrast, tiny text, or nonfunctional affordance.
 
 ## 4. Optional intelligence search — be evidence-honest
 
@@ -268,6 +291,13 @@ Answer each with a specific observation/evidence or “not verified”:
   action without generic filler?
 - Does the concept belong to this product, and is there one deliberate
   point of emphasis rather than effects everywhere?
+- If creative freedom was granted, did the agent choose and justify a
+  coherent palette rather than bounce that decision to the user?
+- If visual references were supplied, did the page translate their useful
+  principles without blindly copying or preserving visible accessibility
+  defects?
+- Is the result polished in composition, typography, surfaces, controls,
+  and responsive states—or does one layer still feel like a generic kit?
 - Are all visible claims grounded in supplied/verified facts?
 - Can the task be completed at mobile size, by keyboard, with reduced
   motion, and without relying on color/hover alone?

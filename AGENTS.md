@@ -7,7 +7,7 @@ order when building web pages with this repo.
 
 | Task | Load these skills (in order) |
 |------|------------------------------|
-| New page or redesign | `skills/design-intelligence/SKILL.md` + `skills/frontend-design-pro/SKILL.md`, then `docs/AI-WORKFLOW.md` |
+| New page or redesign | `skills/design-intelligence/SKILL.md` + `skills/frontend-design-pro/SKILL.md` + `docs/PREMIUM-DESIGN-BAR.md`, then `docs/AI-WORKFLOW.md` |
 | After building, before "done" | `skills/playwright-visual-check/SKILL.md`, then `skills/design-review/SKILL.md` |
 | Writing or editing prose | `skills/humanizer/SKILL.md`, then `skills/human-copywriting/SKILL.md` |
 | Adding animation | `skills/motion-and-interaction/SKILL.md` |
@@ -22,11 +22,14 @@ for every task.
 
 ## Mandatory workflow (summary)
 
-1. Identify artifact, product/job, audience/context, stack, known
-   facts and assets; if redesigning, capture baseline and preserve
-   working behavior. Load `design-intelligence` + `frontend-design-pro`.
+1. Identify artifact, product/job, audience/context, stack, facts/assets,
+   and any supplied visual references; if redesigning, capture baseline and
+   preserve working behavior. Load `design-intelligence`,
+   `frontend-design-pro`, and `docs/PREMIUM-DESIGN-BAR.md`.
 2. Write the 16-field build brief plus `docs/DESIGN-BRIEF-TEMPLATE.md`;
-   review product fit, distinctive direction, and the anti-default list.
+   choose the palette yourself when given creative freedom, record why it
+   fits, translate reference cues (do not blindly clone), and review product
+   fit, distinctive direction, and the anti-default list.
 3. Map user questions, content, actions and states. Draft human copy;
    verify every claim and do not invent facts.
 4. Create the complete editable source project required by the brief:
@@ -40,9 +43,10 @@ for every task.
    appropriate, then `python3 tools/check.py <entry.html>` where applicable.
    Static HTML checks do not prove React runtime or API behavior; document
    limits and fix all applicable WARN/FAIL results.
-6. Test the actual application routes and required API with Playwright at
-   1440×900 and 390×844 plus relevant sizes. **View** screenshots; test
-   keyboard, flows, console, requests, and overflow; fix and re-test.
+6. Test the actual app and required APIs with Playwright at 1440×900 and
+   390×844 plus relevant sizes. **View** screenshots against the design brief
+   and supplied references; list and fix visual/functional mismatches. Test
+   keyboard, states, console, requests, and overflow; then re-capture.
 7. Scaffold the mandatory Markdown report from the actual entry/deployable
    artifact. Fill all 8 sections with evidence, declared author, hash of the
    referenced HTML artifact, screenshots, source tree, and API boundaries.
